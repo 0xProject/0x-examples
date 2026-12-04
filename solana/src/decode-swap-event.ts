@@ -1,16 +1,10 @@
-import { createSolanaRpc, signature } from "@solana/kit";
+import { type Address, createSolanaRpc, signature } from "@solana/kit";
+import { RPC_URL } from "./env.js";
 import { accountAt, SETTLER_PROGRAM_ID, swapEventsFromLogs } from "./swap-event.js";
 
-try {
-  process.loadEnvFile();
-} catch {
-  // No .env file: read the variables from the environment.
-}
-
-const RPC_URL = process.env.RPC_URL ?? "https://api.mainnet.solana.com";
 const SETTLER = process.env.SETTLER_PROGRAM_ID ?? SETTLER_PROGRAM_ID;
 const SIGNATURE = process.argv[2];
-if (!SIGNATURE) throw new Error("Usage: npm run index -- <transaction signature>");
+if (!SIGNATURE) throw new Error("Usage: npm run decode-swap-event -- <transaction signature>");
 
 const rpc = createSolanaRpc(RPC_URL);
 const transaction = await rpc
@@ -55,6 +49,7 @@ const events = swapEventsFromLogs(transaction.meta.logMessages ?? [], SETTLER).m
       legs: event.legs.map((leg) => ({
         action: leg.position,
         pool: account(leg.poolIndex).address,
+        dexProgram: null as string | null,
         input: account(leg.inputIndex),
         output: account(leg.outputIndex),
         inputAmount: leg.inputAmount,
@@ -69,6 +64,16 @@ const events = swapEventsFromLogs(transaction.meta.logMessages ?? [], SETTLER).m
     };
   },
 );
+
+// The DEX program owns the pool account. A pool that no longer exists has no owner.
+const legs = events.flatMap((event) => event.legs).filter((leg) => leg.pool !== null);
+const { value: pools } = await rpc
+  .getMultipleAccounts(
+    legs.map((leg) => leg.pool as Address),
+    { encoding: "base64", dataSlice: { offset: 0, length: 0 } },
+  )
+  .send();
+legs.forEach((leg, i) => (leg.dexProgram = pools[i]?.owner ?? null));
 
 // The settler writes the event before it checks slippage, so a failed transaction can carry one.
 const output = { succeeded: transaction.meta.err === null, events };

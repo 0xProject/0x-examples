@@ -1,10 +1,11 @@
 {
-  "name": "0x-solana-example",
-  "version": "2.0.0",
-  "description": "TypeScript example for the 0x Solana Swap API",
+  "name": "0x-solana-examples",
+  "version": "1.0.0",
+  "description": "TypeScript examples for the 0x Solana Swap API: send a swap and decode its SwapEvent",
   "type": "module",
   "scripts": {
-    "index": "tsx src/index.ts",
+    "send-swap": "tsx src/send-swap.ts",
+    "decode-swap-event": "tsx src/decode-swap-event.ts",
     "typecheck": "tsc"
   },
   "license": "ISC",

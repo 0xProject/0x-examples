@@ -43,8 +43,8 @@ A collection of 0x API code examples
 
 | Example | Description |
 |---------|-------------|
-| [Headless Example](https://github.com/0xProject/0x-examples/tree/main/solana-example) | TypeScript script that builds and sends a v1 Solana swap transaction with Solana Kit |
-| [SwapEvent Decoding](https://github.com/0xProject/0x-examples/tree/main/solana-swap-event-example) | TypeScript script that decodes the `SwapEvent` log of a swap transaction: amounts, DEX legs, and transfers |
+| [Headless Example](https://github.com/0xProject/0x-examples/tree/main/solana#send-a-swap) | TypeScript script that builds and sends a v1 Solana swap transaction with Solana Kit |
+| [SwapEvent Decoding](https://github.com/0xProject/0x-examples/tree/main/solana#decode-a-swapevent) | TypeScript script that decodes the `SwapEvent` log of a swap transaction: amounts, DEX legs and their programs, and transfers |
 
 ### Response Signatures
 
