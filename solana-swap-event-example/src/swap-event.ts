@@ -75,7 +75,10 @@ export type SettlerSwapEvent = {
 
 // Any program can log bytes that look like a SwapEvent, so only lines that the
 // settler itself wrote count: the settler must be the innermost running program.
-export function swapEventsFromLogs(logs: readonly string[]): SettlerSwapEvent[] {
+export function swapEventsFromLogs(
+  logs: readonly string[],
+  settlerProgramId: string = SETTLER_PROGRAM_ID,
+): SettlerSwapEvent[] {
   const callStack: string[] = [];
   const events: SettlerSwapEvent[] = [];
   let topLevelSettlerCalls = 0;
@@ -86,10 +89,10 @@ export function swapEventsFromLogs(logs: readonly string[]): SettlerSwapEvent[] 
 
     if (invoke) {
       callStack.push(invoke[1]);
-      if (invoke[2] === "1" && invoke[1] === SETTLER_PROGRAM_ID) topLevelSettlerCalls++;
+      if (invoke[2] === "1" && invoke[1] === settlerProgramId) topLevelSettlerCalls++;
     } else if (exit && exit[1] === callStack.at(-1)) {
       callStack.pop();
-    } else if (line.startsWith("Program data: ") && callStack.at(-1) === SETTLER_PROGRAM_ID) {
+    } else if (line.startsWith("Program data: ") && callStack.at(-1) === settlerProgramId) {
       const base64 = line.slice("Program data: ".length).split(" ")[0];
       const event = decodeSwapEvent(new Uint8Array(getBase64Encoder().encode(base64)));
       if (event) {

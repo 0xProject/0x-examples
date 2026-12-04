@@ -8,6 +8,7 @@ try {
 }
 
 const RPC_URL = process.env.RPC_URL ?? "https://api.mainnet.solana.com";
+const SETTLER = process.env.SETTLER_PROGRAM_ID ?? SETTLER_PROGRAM_ID;
 const SIGNATURE = process.argv[2];
 if (!SIGNATURE) throw new Error("Usage: npm run index -- <transaction signature>");
 
@@ -34,10 +35,10 @@ for (const balance of [
 }
 
 const settlerInstructions = message.instructions.filter(
-  (instruction) => keys[instruction.programIdIndex] === SETTLER_PROGRAM_ID,
+  (instruction) => keys[instruction.programIdIndex] === SETTLER,
 );
 
-const events = swapEventsFromLogs(transaction.meta.logMessages ?? []).map(
+const events = swapEventsFromLogs(transaction.meta.logMessages ?? [], SETTLER).map(
   ({ event, settlerInstruction }) => {
     const instructionAccounts =
       settlerInstruction === null

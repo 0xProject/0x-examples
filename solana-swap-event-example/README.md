@@ -23,6 +23,7 @@ npm run index -- <transaction signature>
 | Variable  | Description                                                                                                       | Default                          |
 | --------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | `RPC_URL` | Solana RPC HTTP URL. The public endpoint is rate limited and keeps only the first 10,000 bytes of a transaction's logs. | `https://api.mainnet.solana.com` |
+| `SETTLER_PROGRAM_ID` | Address of the settler program that wrote the event. | `Sett1erwx2eqT5A8uvu8GBxDFT2W5TNnhirL7hLmb8m` |
 
 Example output for a swap of 0.1 USDC for SOL through one pool:
 
