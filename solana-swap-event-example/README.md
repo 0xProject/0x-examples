@@ -1,6 +1,6 @@
 # 0x Solana SwapEvent Example
 
-A TypeScript script that reads a 0x Solana swap transaction and decodes its `SwapEvent`: the amount the swap spent, the amount it received, each DEX swap ("leg") it made, and each fee or surplus transfer it made.
+A TypeScript script that reads a 0x Solana swap transaction and decodes its `SwapEvent`: the amount the swap spent, the amount it received, each DEX swap ("leg") it made, and each transfer it made.
 
 [`src/swap-event.ts`](./src/swap-event.ts) is the part to copy into your app. The comment at the top of the file shows the byte layout of the event.
 
@@ -39,12 +39,12 @@ Example output for a swap of 0.1 USDC for SOL through one pool:
           "pool": "<pool address>",
           "input": {
             "index": 8,
-            "address": "<USDC token account>",
+            "address": "<taker's USDC token account>",
             "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
           },
           "output": {
             "index": 7,
-            "address": "<wSOL token account>",
+            "address": "<taker's wSOL token account>",
             "mint": "So11111111111111111111111111111111111111112"
           },
           "inputAmount": "100000",
@@ -62,8 +62,8 @@ Each entry in `transfers` looks like this:
 ```json
 {
   "action": 2,
-  "source": { "index": 7, "address": "<wSOL token account>", "mint": "So11111111111111111111111111111111111111112" },
-  "recipient": { "index": 12, "address": "<fee recipient>", "mint": "So11111111111111111111111111111111111111112" },
+  "source": { "index": 7, "address": "<taker's wSOL token account>", "mint": "So11111111111111111111111111111111111111112" },
+  "recipient": { "index": 12, "address": "<recipient>", "mint": "So11111111111111111111111111111111111111112" },
   "amount": "4484"
 }
 ```

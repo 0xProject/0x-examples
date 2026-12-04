@@ -10,7 +10,7 @@
  *       24      1   leg_count       u8
  *       25   20×n   legs            n = leg_count, one per DEX swap
  *        …      1   transfer_count  u8
- *        …   11×m   transfers       m = transfer_count, one per fee or surplus transfer
+ *        …   11×m   transfers       m = transfer_count, one per transfer action
  *        …      …   fields that later versions append: ignore them
  *
  *   leg, 20 bytes                                   transfer, 11 bytes
