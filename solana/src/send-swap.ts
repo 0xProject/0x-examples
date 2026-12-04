@@ -6,6 +6,7 @@ import {
   getBase58Encoder,
 } from "@solana/kit";
 import { findDemoTaker } from "./demo.js";
+import { RPC_URL } from "./env.js";
 import {
   buildSwapTransaction,
   getSwapInstructions,
@@ -14,15 +15,8 @@ import {
   toKitInstruction,
 } from "./swap.js";
 
-try {
-  process.loadEnvFile();
-} catch {
-  // No .env file: read the variables from the environment.
-}
-
 const API_KEY = process.env.ZEROEX_API_KEY;
 const PRIVATE_KEY = process.env.PRIVATE_KEY;
-const RPC_URL = process.env.RPC_URL ?? "https://api.mainnet.solana.com";
 const DRY_RUN = !PRIVATE_KEY || process.env.DRY_RUN !== "false";
 if (!API_KEY) throw new Error("Set ZEROEX_API_KEY in .env");
 
