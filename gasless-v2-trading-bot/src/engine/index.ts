@@ -48,7 +48,7 @@ class TradeEngine {
    */
 
   async startTrade() {
-    connect();
+    await connect();
 
     const zeroEx = new ZeroExService(this.privateKey);
     const account = privateKeyToAccount(
